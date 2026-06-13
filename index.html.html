@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPF | Premium Digital Studio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --bg: #f4f4f2;
+            --text: #0a0a0a;
+            --accent: #6b1f35;
+            --border: rgba(10, 10, 10, 0.15);
+            --nav-bg: rgba(244, 244, 242, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Film Grain Effect */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 1000px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--text);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        /* Layout & Spacing */
+        section {
+            padding: 10rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            font-size: 2.5rem;
+        }
+
+        /* Services Grid (Abstract, No Images) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            position: relative;
+            background: transparent;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .card-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--border);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-style: italic;
+            transition: color 0.5s;
+        }
+
+        .card:hover .card-number {
+            color: var(--accent);
+            opacity: 0.3;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            margin-top: 3rem;
+        }
+
+        .card-line {
+            height: 1px;
+            width: 40px;
+            background: var(--text);
+            margin-bottom: 1rem;
+            transition: width 0.4s;
+        }
+
+        .card:hover .card-line {
+            width: 80px;
+            background: var(--accent);
+        }
+
+        /* How It Works (Editorial List) */
+        .process-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .process-item {
+            display: flex;
+            align-items: baseline;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .process-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            width: 100px;
+            color: var(--accent);
+        }
+
+        .process-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .process-text p {
+            opacity: 0.6;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .price-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            text-align: center;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        .price-card:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .price-name {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .price-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Trust Section */
+        .trust {
+            text-align: center;
+            padding: 15rem 2rem;
+        }
+
+        .trust h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.2;
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .ig-link {
+            display: block;
+            margin-top: 4rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-style: italic;
+            transition: color 0.3s;
+        }
+
+        .ig-link:hover {
+            color: var(--accent);
+        }
+
+        /* Cinematic Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blur-reveal {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(20px) scale(0.98);
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .blur-reveal.active {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0) scale(1);
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem; flex-direction: column; gap: 1rem; border-radius: 20px; }
+            .nav-links a { margin: 0 1rem; }
+            .process-item { flex-direction: column; }
+            .process-num { margin-bottom: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">OPPF</div>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 class="blur-reveal">Photos you'll wish you actually took.</h1>
+        <p class="reveal">Custom portraits, birthday shoots, luxury lifestyle photos, and creative concepts made from your photos.</p>
+        <a href="#contact" class="btn reveal">Start Your Project</a>
+    </header>
+
+    <section id="services">
+        <h2 class="section-header reveal">The Archives</h2>
+        <div class="grid">
+            <div class="card reveal">
+                <div class="card-number">01</div>
+                <div class="card-line"></div>
+                <h3>Luxury Lifestyle</h3>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.1s;">
+                <div class="card-number">02</div>
+                <div class="card-line"></div>
+                <h3>Birthday Shoots</h3>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.2s;">
+                <div class="card-number">03</div>
+                <div class="card-line"></div>
+                <h3>Studio Portraits</h3>
+            </div>
+            <div class="card reveal">
+                <div class="card-number">04</div>
+                <div class="card-line"></div>
+                <h3>Travel Photos</h3>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.1s;">
+                <div class="card-number">05</div>
+                <div class="card-line"></div>
+                <h3>Social Media Content</h3>
+            </div>
+            <div class="card reveal" style="transition-delay: 0.2s;">
+                <div class="card-number">06</div>
+                <div class="card-line"></div>
+                <h3>Custom Concepts</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <h2 class="section-header reveal">How It Works</h2>
+        <div class="process-list">
+            <div class="process-item reveal">
+                <div class="process-num">01</div>
+                <div class="process-text">
+                    <h3>DM Through Instagram</h3>
+                    <p>Reach out directly at @oopf.akedit</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="process-num">02</div>
+                <div class="process-text">
+                    <h3>Describe Your Idea (Optional)</h3>
+                    <p>We can discuss the concept in the DMs.</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="process-num">03</div>
+                <div class="process-text">
+                    <h3>Send Inspiration Photos</h3>
+                    <p>Hair, makeup, outfit, location, aesthetic, poses, moodboard, or anything else you'd like included.</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="process-num">04</div>
+                <div class="process-text">
+                    <h3>Send Your Photos</h3>
+                    <p>Your image or the image of the person you're creating for.</p>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="process-num">05</div>
+                <div class="process-text">
+                    <h3>Secure Payment</h3>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="process-num">06</div>
+                <div class="process-text">
+                    <h3>Creation Process</h3>
+                </div>
+            </div>
+            <div class="process-item reveal">
+                <div class="process-num">07</div>
+                <div class="process-text">
+                    <h3>Receive Your Images</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="section-header reveal">Investment</h2>
+        <div class="pricing-grid">
+            <div class="price-card reveal">
+                <div class="price-name">Starter</div>
+                <div class="price-amount">$5</div>
+            </div>
+            <div class="price-card reveal" style="transition-delay: 0.1s;">
+                <div class="price-name">Premium</div>
+                <div class="price-amount">$15</div>
+            </div>
+            <div class="price-card reveal" style="transition-delay: 0.2s;">
+                <div class="price-name">Signature</div>
+                <div class="price-amount">$30</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trust" id="parallax-target">
+        <h2 class="blur-reveal">Designed to preserve your features while placing you in entirely new scenes and styles.</h2>
+    </section>
+
+    <section id="contact">
+        <div class="contact-container reveal">
+            <h2 class="serif" style="font-size: 2rem; margin-bottom: 3rem;">Initiate a Project</h2>
+            
+            <div class="form-group">
+                <input type="text" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <input type="text" placeholder="Your Instagram Handle (@)">
+            </div>
+            <div class="form-group">
+                <textarea placeholder="Briefly describe your vision (Optional)"></textarea>
+            </div>
+            
+            <a href="https://instagram.com/oopf.akedit" target="_blank" class="btn" style="width: 100%; margin-top: 1rem;">Connect on Instagram</a>
+            
+            <a href="https://instagram.com/oopf.akedit" target="_blank" class="ig-link">@oopf.akedit</a>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for cinematic fade/blur reveals
+        const revealElements = document.querySelectorAll('.reveal, .blur-reveal');
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Trigger immediate animation for the hero section
+        setTimeout(() => {
+            document.querySelector('.hero h1').classList.add('active');
+            document.querySelector('.hero p').classList.add('active');
+            document.querySelector('.hero .btn').classList.add('active');
+        }, 100);
+
+        // Subtle Parallax Effect for the Trust Section
+        window.addEventListener('scroll', () => {
+            const trustSection = document.getElementById('parallax-target');
+            const scrollPos = window.scrollY;
+            const targetPos = trustSection.offsetTop;
+            const windowHeight = window.innerHeight;
+
+            if (scrollPos > targetPos - windowHeight && scrollPos < targetPos + trustSection.offsetHeight) {
+                const yPos = (scrollPos - targetPos) * 0.15;
+                trustSection.querySelector('h2').style.transform = `translateY(${yPos}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
